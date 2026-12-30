@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:13
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: app
+    volumes:
+      - ./data:/var/lib/postgresql/data
+
+  app:
+    image: eclipse-temurin:11
+    depends_on:
+      - postgres
+    volumes:
+      - ./db-api.jar:/app/db-api.jar
+      - ./application.properties:/app/application.properties
+    working_dir: /app
+    command: java -jar db-api.jar
+    ports:
+      - "9999:9999"
